@@ -1,0 +1,110 @@
+/* ================= GRID CONTAINER ================= */
+.movies-grid {
+  padding: 3rem 2.5rem;
+
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 2.2rem;
+
+  background:
+    radial-gradient(circle at top left, rgba(255, 152, 0, 0.12), transparent 35%),
+    radial-gradient(circle at bottom right, rgba(255, 87, 34, 0.12), transparent 35%),
+    linear-gradient(135deg, #0a1920, #0f2a33, #122f3a);
+
+  animation: gridFade 0.8s ease-out;
+}
+
+/* Apparition du grid */
+@keyframes gridFade {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ================= CARD ANIMATION ================= */
+/* Appliqué automatiquement aux MovieCard */
+.movies-grid > * {
+  animation: cardReveal 0.6s ease-out forwards;
+  opacity: 0;
+}
+
+/* Stagger effect */
+.movies-grid > *:nth-child(1) { animation-delay: 0.05s; }
+.movies-grid > *:nth-child(2) { animation-delay: 0.1s; }
+.movies-grid > *:nth-child(3) { animation-delay: 0.15s; }
+.movies-grid > *:nth-child(4) { animation-delay: 0.2s; }
+.movies-grid > *:nth-child(5) { animation-delay: 0.25s; }
+.movies-grid > *:nth-child(6) { animation-delay: 0.3s; }
+
+@keyframes cardReveal {
+  from {
+    opacity: 0;
+    transform: translateY(35px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 1024px) {
+  .movies-grid {
+    gap: 1.8rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .movies-grid {
+    padding: 2rem 1.2rem;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  }
+}
+
+@media (max-width: 480px) {
+  .movies-grid {
+    grid-template-columns: 1fr;
+  }
+}
+.movies-section {
+  padding: 100px 0 40px;
+}
+
+.movies-title {
+  text-align: center;
+  font-size: 2.4rem;
+  font-weight: 800;
+  margin-bottom: 50px;
+  background: linear-gradient(90deg, #6366f1, #06b6d4);
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.movies-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 30px;
+}
+
+.movie-card {
+  background: #fff;
+  border-radius: 20px;
+  padding: 20px;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease;
+}
+
+.movie-card:hover {
+  transform: translateY(-8px);
+}
+
+.movie-card img {
+  width: 100%;
+  border-radius: 15px;
+  margin-bottom: 15px;
+}

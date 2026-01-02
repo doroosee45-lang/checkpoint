@@ -1,0 +1,114 @@
+/* ================= FLOATING CONTAINER ================= */
+.search-floating {
+  position: fixed;
+  top: 90px; /* juste sous la navbar */
+  left: 20px;
+  z-index: 9000;
+
+  animation: floatIn 0.7s ease-out;
+}
+
+@keyframes floatIn {
+  from {
+    opacity: 0;
+    transform: translateX(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* ================= SEARCH BAR ================= */
+.search-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+
+  padding: 0.6rem 0.8rem;
+  border-radius: 999px;
+
+  background: rgba(15, 32, 39, 0.75);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+
+  border: 1px solid rgba(255, 255, 255, 0.12);
+
+  box-shadow:
+    0 15px 35px rgba(0, 0, 0, 0.55),
+    inset 0 0 0 rgba(255, 255, 255, 0.05);
+
+  transition: all 0.35s ease;
+}
+
+/* Glow hover */
+.search-bar:hover {
+  box-shadow:
+    0 0 25px rgba(255, 152, 0, 0.5),
+    0 20px 40px rgba(0, 0, 0, 0.7);
+}
+
+/* ================= TEXT INPUT ================= */
+.search-bar input[type="text"] {
+  width: 180px;
+
+  background: transparent;
+  border: none;
+  outline: none;
+
+  color: #ffffff;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.search-bar input::placeholder {
+  color: rgba(255, 255, 255, 0.55);
+}
+
+/* ================= RATING ================= */
+.min-rating {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+
+  padding-left: 0.4rem;
+  border-left: 1px solid rgba(255, 255, 255, 0.15);
+
+  color: #ff9800;
+}
+
+.min-rating input {
+  width: 55px;
+
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 8px;
+  border: none;
+  outline: none;
+
+  text-align: center;
+  color: #ffffff;
+  font-size: 0.75rem;
+  padding: 0.25rem;
+}
+
+/* Focus glow */
+.search-bar input:focus,
+.min-rating input:focus {
+  box-shadow: 0 0 0 2px rgba(255, 152, 0, 0.45);
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 768px) {
+  .search-floating {
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .search-bar {
+    gap: 0.4rem;
+  }
+
+  .search-bar input[type="text"] {
+    width: 140px;
+  }
+}

@@ -1,0 +1,188 @@
+/* ================= RESET ================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ================= NAVBAR ================= */
+.navbar {
+  position: sticky;
+  top: 0;
+  position: relative;
+z-index: 10000;
+
+  width: 100%;
+  backdrop-filter: blur(22px);
+  background: linear-gradient(
+    135deg,
+    rgba(10, 15, 30, 0.85),
+    rgba(30, 41, 59, 0.75)
+  );
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+
+  overflow: visible; /* ✅ FIX MAJEUR */
+}
+
+
+/* Ligne néon animée */
+.navbar::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: -50%;
+  width: 200%;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    #22d3ee,
+    #6366f1,
+    #a78bfa,
+    #22d3ee
+  );
+  animation: neonLine 6s linear infinite;
+}
+
+@keyframes neonLine {
+  to {
+    transform: translateX(50%);
+  }
+}
+
+/* ================= CONTAINER ================= */
+.nav-inner {
+  max-width: 1280px;
+  margin: auto;
+  padding: 20px 36px;
+
+  display: flex;
+  align-items: center;
+}
+
+/* ================= LOGO ================= */
+.logo {
+  font-size: 2rem;
+  font-weight: 900;
+  text-decoration: none;
+  letter-spacing: 1.8px;
+
+  background: linear-gradient(
+    135deg,
+    #22d3ee,
+    #6366f1,
+    #a78bfa,
+    #22d3ee
+  );
+  background-size: 300% 300%;
+  animation: logoFlow 6s ease infinite;
+
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+
+  position: relative;
+}
+
+/* animation gradient logo */
+@keyframes logoFlow {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* glow sous le logo */
+.logo::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -10px;
+  width: 55%;
+  height: 4px;
+  border-radius: 12px;
+  background: linear-gradient(90deg, #22d3ee, #a78bfa);
+  box-shadow: 0 0 20px rgba(167, 139, 250, 0.9);
+}
+
+/* ================= LINKS ================= */
+.links {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+
+  margin-left: auto; /* 🔥 LINKS VRAIMENT À DROITE */
+}
+
+/* ================= LINK STYLE ================= */
+.links a {
+  position: relative;
+  padding: 10px 20px;
+  text-decoration: none;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #e5e7eb;
+  border-radius: 16px;
+  transition: all 0.4s ease;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* fond animé hover */
+.links a::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    135deg,
+    rgba(34, 211, 238, 0.5),
+    rgba(99, 102, 241, 0.5),
+    rgba(167, 139, 250, 0.5)
+  );
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  z-index: -1;
+}
+
+.links a:hover::before {
+  opacity: 1;
+}
+
+.links a:hover {
+  color: #ffffff;
+  transform: translateY(-4px) scale(1.08);
+  box-shadow: 0 15px 35px rgba(99, 102, 241, 0.6);
+}
+
+/* ================= ACTIVE LINK ================= */
+.links a.active {
+  color: #ffffff;
+  background: linear-gradient(
+    135deg,
+    #22d3ee,
+    #6366f1,
+    #a78bfa
+  );
+  background-size: 200% 200%;
+  animation: activeGlow 4s ease infinite;
+  box-shadow: 0 0 22px rgba(99, 102, 241, 0.9);
+}
+
+@keyframes activeGlow {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 768px) {
+  .nav-inner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+  }
+
+  .links {
+    margin-left: 0;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+}

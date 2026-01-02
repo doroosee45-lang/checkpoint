@@ -1,0 +1,89 @@
+/* ================= CONTAINER ================= */
+.rate {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  cursor: pointer;
+  user-select: none;
+}
+
+/* ================= STAR BASE ================= */
+.star {
+  font-size: 2rem;
+  line-height: 1;
+  cursor: pointer;
+
+  color: rgba(255, 255, 255, 0.25);
+  filter: drop-shadow(0 0 2px rgba(0, 0, 0, 0.4));
+
+  transition:
+    transform 0.25s ease,
+    color 0.25s ease,
+    filter 0.25s ease;
+}
+
+/* ================= FILLED STAR ================= */
+.star.filled {
+  background: linear-gradient(
+    135deg,
+    #ff9800,
+    #ff5722,
+    #ffd54f
+  );
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+
+  filter:
+    drop-shadow(0 0 6px rgba(255, 152, 0, 0.6))
+    drop-shadow(0 0 14px rgba(255, 87, 34, 0.5));
+}
+
+/* ================= HOVER EFFECT ================= */
+.rate:not(.readonly) .star:hover {
+  transform: scale(1.25) rotate(-8deg);
+  color: #ffffff;
+}
+
+/* Hover influence sur les étoiles précédentes */
+.rate:not(.readonly) .star:hover ~ .star {
+  color: rgba(255, 255, 255, 0.15);
+}
+
+/* ================= CLICK FEEDBACK ================= */
+.star:active {
+  transform: scale(1.4);
+}
+
+/* ================= READ ONLY ================= */
+.rate.readonly {
+  cursor: default;
+}
+
+.rate.readonly .star {
+  cursor: default;
+  transform: none;
+  filter: none;
+}
+
+/* ================= OPTIONAL MICRO-ANIMATION ================= */
+.star.filled {
+  animation: popStar 0.35s ease;
+}
+
+@keyframes popStar {
+  0% {
+    transform: scale(0.6);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* ================= MOBILE ================= */
+@media (max-width: 768px) {
+  .star {
+    font-size: 1.7rem;
+  }
+}

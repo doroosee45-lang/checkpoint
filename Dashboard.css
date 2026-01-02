@@ -1,0 +1,155 @@
+/* ================= GLOBAL ================= */
+.dashboard {
+  min-height: 100vh;
+  padding: 3rem 2.5rem;
+
+  background:
+    radial-gradient(circle at top left, rgba(255, 152, 0, 0.15), transparent 40%),
+    radial-gradient(circle at bottom right, rgba(255, 87, 34, 0.12), transparent 40%),
+    linear-gradient(135deg, #0a1920, #0f2a33, #122f3a);
+
+  color: #e5e7eb;
+  animation: fadeIn 0.8s ease-out;
+}
+
+/* Apparition douce */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ================= TITRES ================= */
+.dashboard h2 {
+  font-size: 2.4rem;
+  font-weight: 800;
+  margin-bottom: 2rem;
+
+  background: linear-gradient(90deg, #ff9800, #ff5722, #ffc107);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.dashboard h4 {
+  margin-bottom: 1rem;
+  font-size: 1.4rem;
+  color: #f9fafb;
+}
+
+/* ================= CARDS ================= */
+.dash-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 2rem;
+}
+
+.card {
+  position: relative;
+  padding: 2rem;
+
+  background: rgba(255, 255, 255, 0.07);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+
+  box-shadow:
+    0 20px 45px rgba(0, 0, 0, 0.5),
+    inset 0 0 0 rgba(255, 255, 255, 0.05);
+
+  transition: all 0.4s ease;
+  overflow: hidden;
+}
+
+/* Halo lumineux */
+.card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+
+  background: radial-gradient(
+    circle at top left,
+    rgba(255, 152, 0, 0.25),
+    transparent 60%
+  );
+
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.card:hover::before {
+  opacity: 1;
+}
+
+/* Hover card */
+.card:hover {
+  transform: translateY(-8px) scale(1.03);
+  box-shadow:
+    0 30px 60px rgba(0, 0, 0, 0.65),
+    0 0 25px rgba(255, 152, 0, 0.35);
+}
+
+/* ================= CARD CONTENT ================= */
+.card h3 {
+  font-size: 1.1rem;
+  font-weight: 500;
+  color: #d1d5db;
+  margin-bottom: 0.8rem;
+}
+
+.card p {
+  font-size: 3.2rem;
+  font-weight: 800;
+
+  background: linear-gradient(90deg, #ff9800, #ff5722);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* ================= TOP 3 ================= */
+.dashboard ol {
+  margin-top: 1rem;
+  padding-left: 1.5rem;
+}
+
+.dashboard li {
+  margin-bottom: 0.8rem;
+  font-size: 1.05rem;
+  color: #e5e7eb;
+
+  padding: 0.6rem 0.8rem;
+  border-radius: 10px;
+
+  background: rgba(255, 255, 255, 0.05);
+  border-left: 4px solid transparent;
+
+  transition: all 0.3s ease;
+}
+
+/* Hover top list */
+.dashboard li:hover {
+  background: rgba(255, 152, 0, 0.12);
+  border-left: 4px solid #ff9800;
+  transform: translateX(6px);
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 768px) {
+  .dashboard {
+    padding: 2rem 1.5rem;
+  }
+
+  .dashboard h2 {
+    font-size: 2rem;
+  }
+
+  .card p {
+    font-size: 2.6rem;
+  }
+}

@@ -1,0 +1,164 @@
+/* ================= RESET ================= */
+.navbar * {
+  transition: all 0.35s ease;
+}
+
+/* ================= NAVBAR GLASS FUTURISTE ================= */
+.custom-navbar {
+  backdrop-filter: blur(22px) saturate(180%);
+  background: rgba(10, 10, 20, 0.25);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+  z-index: 9999;
+  position: relative;
+}
+
+/* ================= LOGO ================= */
+.navbar-brand {
+  font-weight: 900;
+  font-size: 1.9rem;
+  background: linear-gradient(270deg, #4f46e5, #06b6d4, #6366f1, #f59e0b, #ef4444);
+  background-size: 600% 600%;
+  color: transparent !important;
+  -webkit-background-clip: text;
+  animation: gradientMove 8s ease infinite alternate;
+  text-shadow: 0 0 5px rgba(255,255,255,0.3);
+}
+
+@keyframes gradientMove {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* ================= NAV LINKS ================= */
+.nav-link {
+  font-weight: 600;
+  color: #e5e7eb !important;
+  position: relative;
+  padding: 8px 16px;
+  text-shadow: 0 0 2px rgba(0,0,0,0.3);
+}
+
+.nav-link::after {
+  content: "";
+  position: absolute;
+  bottom: -4px;
+  left: 50%;
+  width: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #6366f1, #06b6d4, #4f46e5);
+  border-radius: 10px;
+  transform: translateX(-50%);
+  transition: width 0.4s ease, background 0.5s ease;
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+  width: 75%;
+  box-shadow: 0 0 8px #6366f1, 0 0 12px #06b6d4;
+}
+
+.nav-link:hover {
+  color: #6366f1 !important;
+  transform: translateY(-2px);
+  text-shadow: 0 0 10px #6366f1, 0 0 15px #06b6d4;
+}
+
+/* ================= COMPTE BUTTON ================= */
+.btn-account {
+  background: linear-gradient(135deg, #111827, #1f2937);
+  color: #fff;
+  font-weight: 700;
+  padding: 0.45rem 1.6rem;
+  border-radius: 50px;
+  box-shadow: 0 0 20px rgba(100,150,255,0.4);
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-account::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, #6366f1, #06b6d4, #4f46e5);
+  opacity: 0.25;
+  filter: blur(10px);
+  border-radius: 50px;
+  transition: opacity 0.4s ease;
+}
+
+.btn-account:hover::before {
+  opacity: 0.6;
+}
+
+.btn-account:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 20px #6366f1, 0 0 30px #06b6d4;
+  background: linear-gradient(135deg, #1f2937, #4f46e5);
+}
+
+/* ================= DROPDOWN MENU ================= */
+.account-menu {
+  border-radius: 20px;
+  padding: 14px;
+  border: none;
+  backdrop-filter: blur(22px) saturate(180%);
+  background: rgba(15,15,25,0.3);
+  box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.dropdown-item {
+  border-radius: 14px;
+  padding: 12px 18px;
+  font-weight: 500;
+  color: #e5e7eb;
+  transition: all 0.3s ease;
+}
+
+.dropdown-item:hover {
+  background: linear-gradient(135deg, #6366f1, #06b6d4, #4f46e5);
+  color: #fff;
+  box-shadow: 0 0 12px #6366f1, 0 0 20px #06b6d4;
+  transform: translateX(4px);
+}
+
+/* ================= TOGGLER ================= */
+.navbar-toggler {
+  border: none;
+  outline: none;
+  box-shadow: none;
+}
+
+.navbar-toggler-icon {
+  filter: hue-rotate(230deg);
+  transition: transform 0.3s ease, filter 0.3s ease;
+}
+
+.navbar-toggler:hover .navbar-toggler-icon {
+  transform: rotate(90deg);
+  filter: hue-rotate(0deg) brightness(1.2);
+}
+
+/* ================= MOBILE ================= */
+@media (max-width: 991px) {
+  .navbar-collapse {
+    margin-top: 15px;
+    padding: 20px;
+    border-radius: 20px;
+    background: rgba(10,10,20,0.8);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.25);
+    backdrop-filter: blur(20px);
+  }
+
+  .nav-link {
+    font-size: 1.15rem;
+  }
+}
+
+/* ================= CUSTOM DROPDOWN Z-INDEX ================= */
+.dropdown-menu {
+  z-index: 9999;
+}

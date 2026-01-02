@@ -1,0 +1,175 @@
+/* ================= PAGE ================= */
+.add-page {
+  min-height: 100vh;
+  padding: 4rem 2.5rem;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  background:
+    radial-gradient(circle at top left, rgba(255, 152, 0, 0.15), transparent 40%),
+    radial-gradient(circle at bottom right, rgba(255, 87, 34, 0.15), transparent 40%),
+    linear-gradient(135deg, #0a1920, #0f2a33, #122f3a);
+
+  animation: pageFade 0.8s ease-out;
+}
+
+@keyframes pageFade {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ================= TITLE ================= */
+.add-page h2 {
+  font-size: 2.4rem;
+  font-weight: 900;
+  margin-bottom: 2.5rem;
+
+  background: linear-gradient(90deg, #ff9800, #ff5722, #ffc107);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* ================= FORM ================= */
+.add-form {
+  width: 100%;
+  max-width: 560px;
+
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+
+  border-radius: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+
+  padding: 2.5rem 2.8rem;
+
+  box-shadow:
+    0 30px 70px rgba(0, 0, 0, 0.65),
+    inset 0 0 0 rgba(255, 255, 255, 0.05);
+
+  animation: formPop 0.6s ease;
+}
+
+@keyframes formPop {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* ================= LABEL ================= */
+.add-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  margin-bottom: 1.6rem;
+
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #d1d5db;
+}
+
+/* ================= INPUTS ================= */
+.add-form input,
+.add-form textarea {
+  padding: 0.75rem 0.9rem;
+
+  font-size: 0.95rem;
+  color: #ffffff;
+
+  background: rgba(0, 0, 0, 0.35);
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+
+  outline: none;
+
+  transition: all 0.3s ease;
+}
+
+.add-form input::placeholder,
+.add-form textarea::placeholder {
+  color: rgba(255, 255, 255, 0.4);
+}
+
+/* Focus effect */
+.add-form input:focus,
+.add-form textarea:focus {
+  border-color: #ff9800;
+  box-shadow:
+    0 0 0 2px rgba(255, 152, 0, 0.25),
+    0 0 20px rgba(255, 152, 0, 0.3);
+  background: rgba(0, 0, 0, 0.45);
+}
+
+/* ================= RATING LINE ================= */
+.add-form input[type="number"] {
+  width: 80px;
+  text-align: center;
+}
+
+/* ================= ACTIONS ================= */
+.form-actions {
+  margin-top: 2.2rem;
+  display: flex;
+  justify-content: center;
+}
+
+/* ================= BUTTON ================= */
+.form-actions button {
+  padding: 0.9rem 2.2rem;
+  border-radius: 999px;
+  border: none;
+
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+
+  color: #ffffff;
+  background: linear-gradient(90deg, #ff9800, #ff5722);
+
+  box-shadow:
+    0 10px 25px rgba(255, 87, 34, 0.6),
+    0 0 25px rgba(255, 152, 0, 0.6);
+
+  transition: all 0.35s ease;
+}
+
+/* Hover CTA */
+.form-actions button:hover {
+  transform: scale(1.08);
+  box-shadow:
+    0 15px 35px rgba(255, 87, 34, 0.8),
+    0 0 35px rgba(255, 152, 0, 0.8);
+}
+
+/* Active click */
+.form-actions button:active {
+  transform: scale(0.98);
+}
+
+/* ================= MOBILE ================= */
+@media (max-width: 768px) {
+  .add-page {
+    padding: 2.5rem 1.5rem;
+  }
+
+  .add-form {
+    padding: 2rem 1.8rem;
+  }
+
+  .add-page h2 {
+    font-size: 2rem;
+  }
+}

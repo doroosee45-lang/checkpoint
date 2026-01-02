@@ -1,0 +1,140 @@
+/* ================= RESET GLOBAL ================= */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  min-height: 100%;
+  font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: #0b1d24;
+  color: #e5e7eb;
+  scroll-behavior: smooth;
+}
+
+/* ================= APP ROOT ================= */
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+
+  background: 
+    radial-gradient(circle at top right, rgba(0, 26, 255, 0.12), transparent 40%),
+    radial-gradient(circle at bottom left, rgba(161, 202, 211, 0.12), transparent 40%),
+    linear-gradient(135deg, #4a5a61, #c7dae1, #4278bb);
+}
+
+/* ================= MAIN CONTENT ================= */
+.main-container {
+  flex: 1;
+  width: 100%;
+  max-width: 1400px;
+  margin: auto;
+
+  padding: 2.5rem 2rem 4rem;
+
+  animation: fadeUp 0.6s ease-out;
+}
+
+/* ================= ANIMATIONS ================= */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ================= HEADINGS ================= */
+h1, h2, h3, h4 {
+  font-weight: 800;
+  color: #ffffff;
+  line-height: 1.2;
+}
+
+h1 {
+  font-size: 2.6rem;
+}
+
+h2 {
+  font-size: 2rem;
+  margin-bottom: 1.5rem;
+}
+
+h3 {
+  font-size: 1.3rem;
+}
+
+h4 {
+  font-size: 1rem;
+  color: #cbd5f5;
+}
+
+/* ================= TEXT ================= */
+p {
+  line-height: 1.6;
+  color: #cbd5f5;
+}
+
+/* ================= LINKS ================= */
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+a:hover {
+  color: #ff9800;
+}
+
+/* ================= SCROLLBAR MODERNE ================= */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0f2a33;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #ff9800, #ff5722);
+  border-radius: 10px;
+  transition: background 0.3s ease;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #ffc107, #ff9800);
+}
+
+/* ================= SELECTION ================= */
+::selection {
+  background: rgba(255, 152, 0, 0.3);
+  color: #ffffff;
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 1024px) {
+  .main-container {
+    padding: 2rem 1.5rem 3rem;
+  }
+}
+
+@media (max-width: 768px) {
+  h1 {
+    font-size: 2.1rem;
+  }
+
+  h2 {
+    font-size: 1.7rem;
+  }
+
+  .main-container {
+    padding: 1.8rem 1.2rem 3rem;
+  }
+}
